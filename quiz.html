@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Questions-Réponses</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="icon" type="image/x-icon" href="favicon.ico" />
+  </head>
+  <body>
+    <header>
+      <h1>Questions-Réponses</h1>
+    </header>
+    <nav>
+      <a href="index.html">Accueil</a>
+      <a href="os.html">C'est quoi un OS?</a>
+      <a href="types.html">Différents OS</a>
+      <a href="windows.html">Windows</a>
+      <a href="macos.html">macOS</a>
+      <a href="linux.html">Linux</a>
+      <a href="quiz.html">Questions-Réponses</a>
+    </nav>
+    <main>
+      <h2>Testez vos connaissances !</h2>
+      <div id="quiz-progress-container" style="margin-bottom: 1em">
+        <div
+          id="quiz-progress-bar"
+          style="
+            height: 16px;
+            background: #e0e7ef;
+            border-radius: 8px;
+            overflow: hidden;
+          "
+        >
+          <div
+            id="quiz-progress"
+            style="
+              height: 100%;
+              width: 0%;
+              background: linear-gradient(90deg, #2d3e50 60%, #4e5d6c 100%);
+              transition: width 0.4s;
+            "
+          ></div>
+        </div>
+        <div
+          id="quiz-progress-text"
+          style="
+            font-size: 0.95em;
+            color: #4e5d6c;
+            margin-top: 2px;
+            text-align: right;
+          "
+        >
+          0/3 répondu
+        </div>
+      </div>
+      <form id="quiz-form" onsubmit="event.preventDefault();checkQuiz();">
+        <fieldset
+          style="
+            margin-bottom: 1.2em;
+            border-radius: 8px;
+            border: 1px solid #e0e7ef;
+            padding: 1em;
+          "
+        >
+          <legend>
+            <strong
+              >1. Quel est le rôle principal d'un système d'exploitation
+              ?</strong
+            >
+          </legend>
+          <label
+            ><input type="radio" name="q1" id="q1a" />A. Créer des images</label
+          ><br />
+          <label
+            ><input type="radio" name="q1" id="q1b" />B. Gérer le matériel et
+            les logiciels</label
+          ><br />
+          <label
+            ><input type="radio" name="q1" id="q1c" />C. Envoyer des
+            emails</label
+          >
+        </fieldset>
+        <fieldset
+          style="
+            margin-bottom: 1.2em;
+            border-radius: 8px;
+            border: 1px solid #e0e7ef;
+            padding: 1em;
+          "
+        >
+          <legend>
+            <strong>2. Quel OS est libre et open source ?</strong>
+          </legend>
+          <label><input type="radio" name="q2" id="q2a" />A. Linux</label><br />
+          <label><input type="radio" name="q2" id="q2b" />B. Windows</label
+          ><br />
+          <label><input type="radio" name="q2" id="q2c" />C. macOS</label>
+        </fieldset>
+        <fieldset
+          style="
+            margin-bottom: 1.2em;
+            border-radius: 8px;
+            border: 1px solid #e0e7ef;
+            padding: 1em;
+          "
+        >
+          <legend><strong>3. Quel OS est développé par Apple ?</strong></legend>
+          <label><input type="radio" name="q3" id="q3a" />A. Linux</label><br />
+          <label><input type="radio" name="q3" id="q3b" />B. Windows</label
+          ><br />
+          <label><input type="radio" name="q3" id="q3c" />C. macOS</label>
+        </fieldset>
+        <!-- Nouvelle question 4 -->
+        <fieldset
+          style="
+            margin-bottom: 1.2em;
+            border-radius: 8px;
+            border: 1px solid #e0e7ef;
+            padding: 1em;
+          "
+        >
+          <legend>
+            <strong
+              >4. Quel système d'exploitation est le plus utilisé sur les
+              serveurs web ?</strong
+            >
+          </legend>
+          <label><input type="radio" name="q4" id="q4a" />A. Windows</label
+          ><br />
+          <label><input type="radio" name="q4" id="q4b" />B. Linux</label><br />
+          <label><input type="radio" name="q4" id="q4c" />C. macOS</label>
+        </fieldset>
+        <!-- Nouvelle question 5 -->
+        <fieldset
+          style="
+            margin-bottom: 1.2em;
+            border-radius: 8px;
+            border: 1px solid #e0e7ef;
+            padding: 1em;
+          "
+        >
+          <legend>
+            <strong
+              >5. Quel OS est principalement utilisé sur les smartphones
+              ?</strong
+            >
+          </legend>
+          <label><input type="radio" name="q5" id="q5a" />A. Android</label
+          ><br />
+          <label><input type="radio" name="q5" id="q5b" />B. Windows</label
+          ><br />
+          <label><input type="radio" name="q5" id="q5c" />C. Linux</label>
+        </fieldset>
+        <!-- Nouvelle question 6 -->
+        <fieldset
+          style="
+            margin-bottom: 1.2em;
+            border-radius: 8px;
+            border: 1px solid #e0e7ef;
+            padding: 1em;
+          "
+        >
+          <legend>
+            <strong
+              >6. Quel OS est connu pour sa forte personnalisation ?</strong
+            >
+          </legend>
+          <label><input type="radio" name="q6" id="q6a" />A. Windows</label
+          ><br />
+          <label><input type="radio" name="q6" id="q6b" />B. Linux</label><br />
+          <label><input type="radio" name="q6" id="q6c" />C. macOS</label>
+        </fieldset>
+        <!-- Nouvelle question 7 (multi-select) -->
+        <fieldset
+          style="
+            margin-bottom: 1.2em;
+            border-radius: 8px;
+            border: 1px solid #e0e7ef;
+            padding: 1em;
+          "
+        >
+          <legend>
+            <strong
+              >7. Quels systèmes d'exploitation sont gratuits ? (Plusieurs
+              réponses possibles)</strong
+            >
+          </legend>
+          <label><input type="checkbox" name="q7" id="q7a" />A. Linux</label
+          ><br />
+          <label><input type="checkbox" name="q7" id="q7b" />B. Windows</label
+          ><br />
+          <label><input type="checkbox" name="q7" id="q7c" />C. macOS</label
+          ><br />
+          <label
+            ><input type="checkbox" name="q7" id="q7d" />D. Android (de
+            base)</label
+          >
+        </fieldset>
+        <div style="display: flex; gap: 1em; align-items: center">
+          <button type="submit">Vérifier</button>
+          <button
+            type="button"
+            id="quiz-reset-btn"
+            style="
+              background: #e0e7ef;
+              color: #2d3e50;
+              border: 1px solid #b0b8c0;
+            "
+            onclick="resetQuiz()"
+          >
+            Recommencer
+          </button>
+        </div>
+      </form>
+      <p
+        id="result"
+        style="font-size: 1.15em; font-weight: 600; min-height: 2em"
+      ></p>
+    </main>
+    <footer>&copy; 2025 JuiceyDev (Enzo)</footer>
+    <script src="script.js"></script>
+  </body>
+</html>
