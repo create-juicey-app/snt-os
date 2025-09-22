@@ -363,6 +363,53 @@ input[type="submit"]:hover {
   }
 }
 
+/* Text Animations */
+@keyframes textFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes textSlideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+@keyframes textSlideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+h1, h2, h3, h4 {
+  animation: textFadeIn 0.8s cubic-bezier(0.4,0,0.2,1);
+}
+p, ul, ol, table, .grow-img-hint {
+  animation: textSlideInLeft 0.9s cubic-bezier(0.4,0,0.2,1);
+}
+ul li, ol li {
+  animation: textSlideInRight 0.9s cubic-bezier(0.4,0,0.2,1);
+}
+
+/* Animate only on first appearance */
+main > * {
+  will-change: opacity, transform;
+}
+
 /* Responsive Design */
 @media (max-width: 900px) {
   header,
